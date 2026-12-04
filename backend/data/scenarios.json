@@ -1,0 +1,902 @@
+[
+ {
+  "id": "SC-001",
+  "title": "Database incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "2026-12-04T10:10:25Z ERROR inventory FATAL: too many connections for role erp_app\nTraceback (most recent call last):\n  File \"app.py\", line 42, in handler\n2026-12-04T10:11:04Z ERROR inventory FATAL: too many connections for role erp_app\n2026-12-04T10:12:23Z ERROR inventory FATAL: too many connections for role erp_app\n2026-12-04T10:13:58Z ERROR inventory FATAL: too many connections for role erp_app\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "db_pool",
+  "expected_category": "Database",
+  "expected_actions": [
+   "refresh_pool",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-002",
+  "title": "Database incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:27Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"QueuePool limit of size 13 overflow 10 reached\"}\n{\"ts\": \"2026-12-04T10:11:15Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"psycopg2.OperationalError: connection pool exhausted (max=75)\"}\n{\"ts\": \"2026-12-04T10:12:27Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"psycopg2.OperationalError: connection pool exhausted (max=77)\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "db_pool",
+  "expected_category": "Database",
+  "expected_actions": [
+   "refresh_pool",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-003",
+  "title": "Database incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "2026-12-04T10:10:40Z ERROR purchase-order FATAL: too many connections for role erp_app\n2026-12-04T10:11:03Z ERROR purchase-order FATAL: too many connections for role erp_app\n2026-12-04T10:12:25Z ERROR purchase-order psycopg2.OperationalError: connection pool exhausted (max=33)\n2026-12-04T10:13:02Z ERROR purchase-order FATAL: too many connections for role erp_app\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "db_pool",
+  "expected_category": "Database",
+  "expected_actions": [
+   "refresh_pool",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-004",
+  "title": "Database incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:09Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"FATAL: too many connections for role erp_app\"}\n{\"ts\": \"2026-12-04T10:11:36Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"QueuePool limit of size 76 overflow 10 reached\"}\n{\"ts\": \"2026-12-04T10:12:52Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"FATAL: too many connections for role erp_app\"}\n{\"ts\": \"2026-12-04T10:13:06Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"FATAL: too many connections for role erp_app\"}\n{\"ts\": \"2026-12-04T10:14:40Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"psycopg2.OperationalError: connection pool exhausted (max=52)\"}\n{\"ts\": \"2026-12-04T10:15:06Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"FATAL: too many connections for role erp_app\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "db_pool",
+  "expected_category": "Database",
+  "expected_actions": [
+   "refresh_pool",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-005",
+  "title": "Database incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "2026-12-04T10:10:03Z ERROR purchase-order FATAL: too many connections for role erp_app\n2026-12-04T10:11:31Z ERROR purchase-order FATAL: too many connections for role erp_app\n2026-12-04T10:12:27Z ERROR purchase-order QueuePool limit of size 64 overflow 10 reached\n2026-12-04T10:13:37Z ERROR purchase-order QueuePool limit of size 51 overflow 10 reached\n2026-12-04T10:14:19Z ERROR purchase-order psycopg2.OperationalError: connection pool exhausted (max=28)\n2026-12-04T10:15:44Z ERROR purchase-order psycopg2.OperationalError: connection pool exhausted (max=15)\n2026-12-04T10:16:36Z ERROR purchase-order QueuePool limit of size 72 overflow 10 reached\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR purchase-order DNS resolution failed for erp.internal",
+  "expected_pattern": "db_pool",
+  "expected_category": "Database",
+  "expected_actions": [
+   "refresh_pool",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-006",
+  "title": "Database incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:18Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"FATAL: too many connections for role erp_app\"}\n{\"ts\": \"2026-12-04T10:11:07Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"FATAL: too many connections for role erp_app\"}\n{\"ts\": \"2026-12-04T10:12:10Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"QueuePool limit of size 24 overflow 10 reached\"}\n{\"ts\": \"2026-12-04T10:13:59Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"QueuePool limit of size 58 overflow 10 reached\"}\n{\"ts\": \"2026-12-04T10:14:02Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"FATAL: too many connections for role erp_app\"}\n{\"ts\": \"2026-12-04T10:15:48Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"FATAL: too many connections for role erp_app\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR inventory payment gateway declined authorization batch=7",
+  "expected_pattern": "db_pool",
+  "expected_category": "Database",
+  "expected_actions": [
+   "refresh_pool",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-007",
+  "title": "Database incident on auth",
+  "service": "auth",
+  "description": "auth is failing",
+  "logs": "2026-12-04T10:10:38Z ERROR auth database is unavailable, retrying in 79s\nTraceback (most recent call last):\n  File \"app.py\", line 42, in handler\n2026-12-04T10:11:51Z ERROR auth database is unavailable, retrying in 13s\n2026-12-04T10:12:53Z ERROR auth could not connect to server: Connection refused (host=db-primary port=5432)\n2026-12-04T10:13:30Z ERROR auth could not connect to server: Connection refused (host=db-primary port=5432)\n2026-12-04T10:14:46Z ERROR auth database is unavailable, retrying in 87s\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "db_down",
+  "expected_category": "Database",
+  "expected_actions": [
+   "restart_service",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-008",
+  "title": "Database incident on payment",
+  "service": "payment",
+  "description": "payment is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:18Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"database is unavailable, retrying in 90s\"}\n{\"ts\": \"2026-12-04T10:11:22Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"could not connect to server: Connection refused (host=db-primary port=5432)\"}\n{\"ts\": \"2026-12-04T10:12:22Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"could not connect to server: Connection refused (host=db-primary port=5432)\"}\n{\"ts\": \"2026-12-04T10:13:07Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"database is unavailable, retrying in 12s\"}\n{\"ts\": \"2026-12-04T10:14:13Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"database is unavailable, retrying in 21s\"}\n{\"ts\": \"2026-12-04T10:15:47Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"could not connect to server: Connection refused (host=db-primary port=5432)\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "db_down",
+  "expected_category": "Database",
+  "expected_actions": [
+   "restart_service",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-009",
+  "title": "Database incident on auth",
+  "service": "auth",
+  "description": "auth is failing",
+  "logs": "2026-12-04T10:10:05Z ERROR auth could not connect to server: Connection refused (host=db-primary port=5432)\n2026-12-04T10:11:25Z ERROR auth database is unavailable, retrying in 22s\n2026-12-04T10:12:52Z ERROR auth database is unavailable, retrying in 75s\n2026-12-04T10:13:17Z ERROR auth database is unavailable, retrying in 50s\n2026-12-04T10:14:43Z ERROR auth database is unavailable, retrying in 34s\n2026-12-04T10:15:09Z ERROR auth could not connect to server: Connection refused (host=db-primary port=5432)\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "db_down",
+  "expected_category": "Database",
+  "expected_actions": [
+   "restart_service",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-010",
+  "title": "Database incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:42Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"could not connect to server: Connection refused (host=db-primary port=5432)\"}\n{\"ts\": \"2026-12-04T10:11:31Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"could not connect to server: Connection refused (host=db-primary port=5432)\"}\n{\"ts\": \"2026-12-04T10:12:18Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"could not connect to server: Connection refused (host=db-primary port=5432)\"}\n{\"ts\": \"2026-12-04T10:13:26Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"database is unavailable, retrying in 83s\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "db_down",
+  "expected_category": "Database",
+  "expected_actions": [
+   "restart_service",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-011",
+  "title": "Database incident on payment",
+  "service": "payment",
+  "description": "payment is failing",
+  "logs": "2026-12-04T10:10:08Z ERROR payment could not connect to server: Connection refused (host=db-primary port=5432)\n2026-12-04T10:11:57Z ERROR payment database is unavailable, retrying in 55s\n2026-12-04T10:12:25Z ERROR payment database is unavailable, retrying in 18s\n2026-12-04T10:13:30Z ERROR payment database is unavailable, retrying in 12s\n2026-12-04T10:14:12Z ERROR payment could not connect to server: Connection refused (host=db-primary port=5432)\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR payment DNS resolution failed for erp.internal",
+  "expected_pattern": "db_down",
+  "expected_category": "Database",
+  "expected_actions": [
+   "restart_service",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-012",
+  "title": "Database incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:21Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"could not connect to server: Connection refused (host=db-primary port=5432)\"}\n{\"ts\": \"2026-12-04T10:11:00Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"could not connect to server: Connection refused (host=db-primary port=5432)\"}\n{\"ts\": \"2026-12-04T10:12:06Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"database is unavailable, retrying in 83s\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR purchase-order psycopg2.OperationalError: connection pool exhausted (max=7)",
+  "expected_pattern": "db_down",
+  "expected_category": "Database",
+  "expected_actions": [
+   "restart_service",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-013",
+  "title": "Database incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "2026-12-04T10:10:39Z ERROR purchase-order unique constraint violation on purchase_orders.po_number (PO-24)\nTraceback (most recent call last):\n  File \"app.py\", line 42, in handler\n2026-12-04T10:11:40Z ERROR purchase-order unique constraint violation on purchase_orders.po_number (PO-49)\n2026-12-04T10:12:38Z ERROR purchase-order unique constraint violation on purchase_orders.po_number (PO-65)\n2026-12-04T10:13:07Z ERROR purchase-order IntegrityError: duplicate key value violates unique constraint \"po_number_key\"\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "constraint",
+  "expected_category": "Database",
+  "expected_actions": [
+   "reprocess_transaction",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-014",
+  "title": "Database incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:30Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"unique constraint violation on purchase_orders.po_number (PO-15)\"}\n{\"ts\": \"2026-12-04T10:11:09Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"IntegrityError: duplicate key value violates unique constraint \\\"po_number_key\\\"\"}\n{\"ts\": \"2026-12-04T10:12:47Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"unique constraint violation on purchase_orders.po_number (PO-66)\"}\n{\"ts\": \"2026-12-04T10:13:53Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"IntegrityError: duplicate key value violates unique constraint \\\"po_number_key\\\"\"}\n{\"ts\": \"2026-12-04T10:14:01Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"IntegrityError: duplicate key value violates unique constraint \\\"po_number_key\\\"\"}\n{\"ts\": \"2026-12-04T10:15:23Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"IntegrityError: duplicate key value violates unique constraint \\\"po_number_key\\\"\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "constraint",
+  "expected_category": "Database",
+  "expected_actions": [
+   "reprocess_transaction",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-015",
+  "title": "Database incident on payment",
+  "service": "payment",
+  "description": "payment is failing",
+  "logs": "2026-12-04T10:10:48Z ERROR payment unique constraint violation on purchase_orders.po_number (PO-87)\n2026-12-04T10:11:55Z ERROR payment IntegrityError: duplicate key value violates unique constraint \"po_number_key\"\n2026-12-04T10:12:54Z ERROR payment unique constraint violation on purchase_orders.po_number (PO-71)\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "constraint",
+  "expected_category": "Database",
+  "expected_actions": [
+   "reprocess_transaction",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-016",
+  "title": "Database incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:22Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"IntegrityError: duplicate key value violates unique constraint \\\"po_number_key\\\"\"}\n{\"ts\": \"2026-12-04T10:11:34Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"unique constraint violation on purchase_orders.po_number (PO-86)\"}\n{\"ts\": \"2026-12-04T10:12:14Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"IntegrityError: duplicate key value violates unique constraint \\\"po_number_key\\\"\"}\n{\"ts\": \"2026-12-04T10:13:52Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"unique constraint violation on purchase_orders.po_number (PO-99)\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "constraint",
+  "expected_category": "Database",
+  "expected_actions": [
+   "reprocess_transaction",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-017",
+  "title": "Database incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "2026-12-04T10:10:33Z ERROR purchase-order unique constraint violation on purchase_orders.po_number (PO-50)\n2026-12-04T10:11:46Z ERROR purchase-order IntegrityError: duplicate key value violates unique constraint \"po_number_key\"\n2026-12-04T10:12:50Z ERROR purchase-order unique constraint violation on purchase_orders.po_number (PO-65)\n2026-12-04T10:13:16Z ERROR purchase-order IntegrityError: duplicate key value violates unique constraint \"po_number_key\"\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR purchase-order payment gateway declined authorization batch=7",
+  "expected_pattern": "constraint",
+  "expected_category": "Database",
+  "expected_actions": [
+   "reprocess_transaction",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-018",
+  "title": "Database incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:23Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"IntegrityError: duplicate key value violates unique constraint \\\"po_number_key\\\"\"}\n{\"ts\": \"2026-12-04T10:11:06Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"IntegrityError: duplicate key value violates unique constraint \\\"po_number_key\\\"\"}\n{\"ts\": \"2026-12-04T10:12:12Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"unique constraint violation on purchase_orders.po_number (PO-31)\"}\n{\"ts\": \"2026-12-04T10:13:30Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"IntegrityError: duplicate key value violates unique constraint \\\"po_number_key\\\"\"}\n{\"ts\": \"2026-12-04T10:14:58Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"unique constraint violation on purchase_orders.po_number (PO-87)\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR inventory could not connect to server: Connection refused (host=db-primary port=5432)",
+  "expected_pattern": "constraint",
+  "expected_category": "Database",
+  "expected_actions": [
+   "reprocess_transaction",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-019",
+  "title": "Infrastructure incident on erp-integration",
+  "service": "erp-integration",
+  "description": "erp-integration is failing",
+  "logs": "2026-12-04T10:10:58Z ERROR erp-integration container OOMKilled, restart count 96\nTraceback (most recent call last):\n  File \"app.py\", line 42, in handler\n2026-12-04T10:11:48Z ERROR erp-integration java.lang.OutOfMemoryError: Java heap space\n2026-12-04T10:12:56Z ERROR erp-integration java.lang.OutOfMemoryError: Java heap space\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "memory",
+  "expected_category": "Infrastructure",
+  "expected_actions": [
+   "restart_service",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-020",
+  "title": "Infrastructure incident on erp-integration",
+  "service": "erp-integration",
+  "description": "erp-integration is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:05Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"cpu usage at 55% for 10m\"}\n{\"ts\": \"2026-12-04T10:11:29Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"container OOMKilled, restart count 15\"}\n{\"ts\": \"2026-12-04T10:12:46Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"java.lang.OutOfMemoryError: Java heap space\"}\n{\"ts\": \"2026-12-04T10:13:08Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"java.lang.OutOfMemoryError: Java heap space\"}\n{\"ts\": \"2026-12-04T10:14:37Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"container OOMKilled, restart count 88\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "memory",
+  "expected_category": "Infrastructure",
+  "expected_actions": [
+   "restart_service",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-021",
+  "title": "Infrastructure incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "2026-12-04T10:10:52Z ERROR inventory cpu usage at 65% for 10m\n2026-12-04T10:11:42Z ERROR inventory container OOMKilled, restart count 24\n2026-12-04T10:12:35Z ERROR inventory cpu usage at 21% for 10m\n2026-12-04T10:13:01Z ERROR inventory java.lang.OutOfMemoryError: Java heap space\n2026-12-04T10:14:41Z ERROR inventory java.lang.OutOfMemoryError: Java heap space\n2026-12-04T10:15:47Z ERROR inventory java.lang.OutOfMemoryError: Java heap space\n2026-12-04T10:16:55Z ERROR inventory java.lang.OutOfMemoryError: Java heap space\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "memory",
+  "expected_category": "Infrastructure",
+  "expected_actions": [
+   "restart_service",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-022",
+  "title": "Infrastructure incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:13Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"container OOMKilled, restart count 69\"}\n{\"ts\": \"2026-12-04T10:11:15Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"cpu usage at 46% for 10m\"}\n{\"ts\": \"2026-12-04T10:12:16Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"cpu usage at 58% for 10m\"}\n{\"ts\": \"2026-12-04T10:13:53Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"java.lang.OutOfMemoryError: Java heap space\"}\n{\"ts\": \"2026-12-04T10:14:58Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"cpu usage at 50% for 10m\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "memory",
+  "expected_category": "Infrastructure",
+  "expected_actions": [
+   "restart_service",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-023",
+  "title": "Infrastructure incident on payment",
+  "service": "payment",
+  "description": "payment is failing",
+  "logs": "2026-12-04T10:10:52Z ERROR payment cpu usage at 58% for 10m\n2026-12-04T10:11:52Z ERROR payment cpu usage at 21% for 10m\n2026-12-04T10:12:34Z ERROR payment java.lang.OutOfMemoryError: Java heap space\n2026-12-04T10:13:32Z ERROR payment java.lang.OutOfMemoryError: Java heap space\n2026-12-04T10:14:49Z ERROR payment java.lang.OutOfMemoryError: Java heap space\n2026-12-04T10:15:00Z ERROR payment java.lang.OutOfMemoryError: Java heap space\n2026-12-04T10:16:09Z ERROR payment container OOMKilled, restart count 84\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR payment could not connect to server: Connection refused (host=db-primary port=5432)",
+  "expected_pattern": "memory",
+  "expected_category": "Infrastructure",
+  "expected_actions": [
+   "restart_service",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-024",
+  "title": "Infrastructure incident on erp-integration",
+  "service": "erp-integration",
+  "description": "erp-integration is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:20Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"cpu usage at 71% for 10m\"}\n{\"ts\": \"2026-12-04T10:11:33Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"cpu usage at 66% for 10m\"}\n{\"ts\": \"2026-12-04T10:12:50Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"java.lang.OutOfMemoryError: Java heap space\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR erp-integration psycopg2.OperationalError: connection pool exhausted (max=7)",
+  "expected_pattern": "memory",
+  "expected_category": "Infrastructure",
+  "expected_actions": [
+   "restart_service",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-025",
+  "title": "Configuration incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "2026-12-04T10:10:17Z ERROR purchase-order ConfigError: missing required setting PO_TAX_REGION\nTraceback (most recent call last):\n  File \"app.py\", line 42, in handler\n2026-12-04T10:11:32Z ERROR purchase-order invalid config value for max_batch_size: -76\n2026-12-04T10:12:01Z ERROR purchase-order ConfigError: missing required setting PO_TAX_REGION\n2026-12-04T10:13:20Z ERROR purchase-order ConfigError: missing required setting PO_TAX_REGION\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "config",
+  "expected_category": "Configuration",
+  "expected_actions": [
+   "restore_config",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-026",
+  "title": "Configuration incident on notification",
+  "service": "notification",
+  "description": "notification is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:32Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"invalid config value for max_batch_size: -69\"}\n{\"ts\": \"2026-12-04T10:11:15Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"invalid config value for max_batch_size: -76\"}\n{\"ts\": \"2026-12-04T10:12:57Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"ConfigError: missing required setting PO_TAX_REGION\"}\n{\"ts\": \"2026-12-04T10:13:08Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"invalid config value for max_batch_size: -20\"}\n{\"ts\": \"2026-12-04T10:14:25Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"invalid config value for max_batch_size: -45\"}\n{\"ts\": \"2026-12-04T10:15:04Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"ConfigError: missing required setting PO_TAX_REGION\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "config",
+  "expected_category": "Configuration",
+  "expected_actions": [
+   "restore_config",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-027",
+  "title": "Configuration incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "2026-12-04T10:10:42Z ERROR purchase-order invalid config value for max_batch_size: -20\n2026-12-04T10:11:57Z ERROR purchase-order ConfigError: missing required setting PO_TAX_REGION\n2026-12-04T10:12:41Z ERROR purchase-order invalid config value for max_batch_size: -23\n2026-12-04T10:13:16Z ERROR purchase-order ConfigError: missing required setting PO_TAX_REGION\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "config",
+  "expected_category": "Configuration",
+  "expected_actions": [
+   "restore_config",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-028",
+  "title": "Configuration incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:25Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"invalid config value for max_batch_size: -25\"}\n{\"ts\": \"2026-12-04T10:11:42Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"ConfigError: missing required setting PO_TAX_REGION\"}\n{\"ts\": \"2026-12-04T10:12:45Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"invalid config value for max_batch_size: -70\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "config",
+  "expected_category": "Configuration",
+  "expected_actions": [
+   "restore_config",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-029",
+  "title": "Configuration incident on notification",
+  "service": "notification",
+  "description": "notification is failing",
+  "logs": "2026-12-04T10:10:26Z ERROR notification ConfigError: missing required setting PO_TAX_REGION\n2026-12-04T10:11:20Z ERROR notification ConfigError: missing required setting PO_TAX_REGION\n2026-12-04T10:12:23Z ERROR notification ConfigError: missing required setting PO_TAX_REGION\n2026-12-04T10:13:35Z ERROR notification invalid config value for max_batch_size: -61\n2026-12-04T10:14:45Z ERROR notification ConfigError: missing required setting PO_TAX_REGION\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR notification payment gateway declined authorization batch=7",
+  "expected_pattern": "config",
+  "expected_category": "Configuration",
+  "expected_actions": [
+   "restore_config",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-030",
+  "title": "Configuration incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:18Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"ConfigError: missing required setting PO_TAX_REGION\"}\n{\"ts\": \"2026-12-04T10:11:58Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"ConfigError: missing required setting PO_TAX_REGION\"}\n{\"ts\": \"2026-12-04T10:12:05Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"invalid config value for max_batch_size: -39\"}\n{\"ts\": \"2026-12-04T10:13:02Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"ConfigError: missing required setting PO_TAX_REGION\"}\n{\"ts\": \"2026-12-04T10:14:48Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"ConfigError: missing required setting PO_TAX_REGION\"}\n{\"ts\": \"2026-12-04T10:15:54Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"invalid config value for max_batch_size: -56\"}\n{\"ts\": \"2026-12-04T10:16:09Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"invalid config value for max_batch_size: -94\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR inventory payment gateway declined authorization batch=7",
+  "expected_pattern": "config",
+  "expected_category": "Configuration",
+  "expected_actions": [
+   "restore_config",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-031",
+  "title": "Authentication incident on auth",
+  "service": "auth",
+  "description": "auth is failing",
+  "logs": "2026-12-04T10:10:03Z ERROR auth 401 Unauthorized: token expired for user svc-59\nTraceback (most recent call last):\n  File \"app.py\", line 42, in handler\n2026-12-04T10:11:57Z ERROR auth 401 Unauthorized: token expired for user svc-39\n2026-12-04T10:12:01Z ERROR auth 401 Unauthorized: token expired for user svc-38\n2026-12-04T10:13:05Z ERROR auth 401 Unauthorized: token expired for user svc-13\n2026-12-04T10:14:16Z ERROR auth 401 Unauthorized: token expired for user svc-63\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "auth",
+  "expected_category": "Authentication",
+  "expected_actions": [
+   "restore_config",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-032",
+  "title": "Authentication incident on auth",
+  "service": "auth",
+  "description": "auth is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:35Z\", \"level\": \"ERROR\", \"service\": \"auth\", \"message\": \"authentication failed: invalid token signature\"}\n{\"ts\": \"2026-12-04T10:11:39Z\", \"level\": \"ERROR\", \"service\": \"auth\", \"message\": \"401 Unauthorized: token expired for user svc-10\"}\n{\"ts\": \"2026-12-04T10:12:33Z\", \"level\": \"ERROR\", \"service\": \"auth\", \"message\": \"401 Unauthorized: token expired for user svc-19\"}\n{\"ts\": \"2026-12-04T10:13:10Z\", \"level\": \"ERROR\", \"service\": \"auth\", \"message\": \"authentication failed: invalid token signature\"}\n{\"ts\": \"2026-12-04T10:14:11Z\", \"level\": \"ERROR\", \"service\": \"auth\", \"message\": \"401 Unauthorized: token expired for user svc-44\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "auth",
+  "expected_category": "Authentication",
+  "expected_actions": [
+   "restore_config",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-033",
+  "title": "Authentication incident on payment",
+  "service": "payment",
+  "description": "payment is failing",
+  "logs": "2026-12-04T10:10:33Z ERROR payment 401 Unauthorized: token expired for user svc-42\n2026-12-04T10:11:28Z ERROR payment 401 Unauthorized: token expired for user svc-39\n2026-12-04T10:12:22Z ERROR payment 401 Unauthorized: token expired for user svc-37\n2026-12-04T10:13:02Z ERROR payment 401 Unauthorized: token expired for user svc-7\n2026-12-04T10:14:46Z ERROR payment 401 Unauthorized: token expired for user svc-70\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "auth",
+  "expected_category": "Authentication",
+  "expected_actions": [
+   "restore_config",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-034",
+  "title": "Authentication incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:59Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"authentication failed: invalid token signature\"}\n{\"ts\": \"2026-12-04T10:11:42Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"authentication failed: invalid token signature\"}\n{\"ts\": \"2026-12-04T10:12:31Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"authentication failed: invalid token signature\"}\n{\"ts\": \"2026-12-04T10:13:19Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"401 Unauthorized: token expired for user svc-34\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "auth",
+  "expected_category": "Authentication",
+  "expected_actions": [
+   "restore_config",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-035",
+  "title": "Authentication incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "2026-12-04T10:10:53Z ERROR purchase-order 401 Unauthorized: token expired for user svc-56\n2026-12-04T10:11:22Z ERROR purchase-order 401 Unauthorized: token expired for user svc-21\n2026-12-04T10:12:00Z ERROR purchase-order 401 Unauthorized: token expired for user svc-85\n2026-12-04T10:13:47Z ERROR purchase-order authentication failed: invalid token signature\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR purchase-order IntegrityError: duplicate key value violates unique constraint \"po_number_key\"",
+  "expected_pattern": "auth",
+  "expected_category": "Authentication",
+  "expected_actions": [
+   "restore_config",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-036",
+  "title": "Authentication incident on auth",
+  "service": "auth",
+  "description": "auth is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:42Z\", \"level\": \"ERROR\", \"service\": \"auth\", \"message\": \"authentication failed: invalid token signature\"}\n{\"ts\": \"2026-12-04T10:11:42Z\", \"level\": \"ERROR\", \"service\": \"auth\", \"message\": \"authentication failed: invalid token signature\"}\n{\"ts\": \"2026-12-04T10:12:15Z\", \"level\": \"ERROR\", \"service\": \"auth\", \"message\": \"authentication failed: invalid token signature\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR auth DNS resolution failed for erp.internal",
+  "expected_pattern": "auth",
+  "expected_category": "Authentication",
+  "expected_actions": [
+   "restore_config",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-037",
+  "title": "Integration incident on payment",
+  "service": "payment",
+  "description": "payment is failing",
+  "logs": "2026-12-04T10:10:17Z ERROR payment charge failed for order PO-5: card processor error\nTraceback (most recent call last):\n  File \"app.py\", line 42, in handler\n2026-12-04T10:11:16Z ERROR payment charge failed for order PO-47: card processor error\n2026-12-04T10:12:35Z ERROR payment charge failed for order PO-36: card processor error\n2026-12-04T10:13:02Z ERROR payment charge failed for order PO-32: card processor error\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "payment",
+  "expected_category": "Integration",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-038",
+  "title": "Integration incident on payment",
+  "service": "payment",
+  "description": "payment is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:00Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"charge failed for order PO-53: card processor error\"}\n{\"ts\": \"2026-12-04T10:11:05Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"charge failed for order PO-40: card processor error\"}\n{\"ts\": \"2026-12-04T10:12:32Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"payment gateway declined authorization batch=36\"}\n{\"ts\": \"2026-12-04T10:13:32Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"payment gateway declined authorization batch=16\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "payment",
+  "expected_category": "Integration",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-039",
+  "title": "Integration incident on payment",
+  "service": "payment",
+  "description": "payment is failing",
+  "logs": "2026-12-04T10:10:09Z ERROR payment charge failed for order PO-80: card processor error\n2026-12-04T10:11:02Z ERROR payment charge failed for order PO-7: card processor error\n2026-12-04T10:12:19Z ERROR payment charge failed for order PO-85: card processor error\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "payment",
+  "expected_category": "Integration",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-040",
+  "title": "Integration incident on payment",
+  "service": "payment",
+  "description": "payment is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:37Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"payment gateway declined authorization batch=89\"}\n{\"ts\": \"2026-12-04T10:11:57Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"charge failed for order PO-46: card processor error\"}\n{\"ts\": \"2026-12-04T10:12:46Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"charge failed for order PO-24: card processor error\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "payment",
+  "expected_category": "Integration",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-041",
+  "title": "Integration incident on payment",
+  "service": "payment",
+  "description": "payment is failing",
+  "logs": "2026-12-04T10:10:41Z ERROR payment payment gateway declined authorization batch=10\n2026-12-04T10:11:52Z ERROR payment charge failed for order PO-98: card processor error\n2026-12-04T10:12:44Z ERROR payment payment gateway declined authorization batch=72\n2026-12-04T10:13:48Z ERROR payment payment gateway declined authorization batch=92\n2026-12-04T10:14:37Z ERROR payment payment gateway declined authorization batch=15\n2026-12-04T10:15:01Z ERROR payment payment gateway declined authorization batch=22\n2026-12-04T10:16:40Z ERROR payment charge failed for order PO-18: card processor error\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR payment ERP sync failed for batch 7: schema mismatch",
+  "expected_pattern": "payment",
+  "expected_category": "Integration",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-042",
+  "title": "Integration incident on payment",
+  "service": "payment",
+  "description": "payment is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:03Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"payment gateway declined authorization batch=85\"}\n{\"ts\": \"2026-12-04T10:11:34Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"payment gateway declined authorization batch=67\"}\n{\"ts\": \"2026-12-04T10:12:16Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"payment gateway declined authorization batch=63\"}\n{\"ts\": \"2026-12-04T10:13:51Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"payment gateway declined authorization batch=69\"}\n{\"ts\": \"2026-12-04T10:14:57Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"payment gateway declined authorization batch=89\"}\n{\"ts\": \"2026-12-04T10:15:33Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"payment gateway declined authorization batch=99\"}\n{\"ts\": \"2026-12-04T10:16:30Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"charge failed for order PO-14: card processor error\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR payment ConfigError: missing required setting PO_TAX_REGION",
+  "expected_pattern": "payment",
+  "expected_category": "Integration",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-043",
+  "title": "Integration incident on erp-integration",
+  "service": "erp-integration",
+  "description": "erp-integration is failing",
+  "logs": "2026-12-04T10:10:14Z ERROR erp-integration inventory sync failed: 68 records pending\nTraceback (most recent call last):\n  File \"app.py\", line 42, in handler\n2026-12-04T10:11:54Z ERROR erp-integration inventory sync failed: 14 records pending\n2026-12-04T10:12:30Z ERROR erp-integration inventory sync failed: 10 records pending\n2026-12-04T10:13:39Z ERROR erp-integration ERP sync failed for batch 14: schema mismatch\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "erp_integ",
+  "expected_category": "Integration",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-044",
+  "title": "Integration incident on erp-integration",
+  "service": "erp-integration",
+  "description": "erp-integration is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:16Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"inventory sync failed: 84 records pending\"}\n{\"ts\": \"2026-12-04T10:11:36Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"ERP sync failed for batch 6: schema mismatch\"}\n{\"ts\": \"2026-12-04T10:12:30Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"ERP sync failed for batch 67: schema mismatch\"}\n{\"ts\": \"2026-12-04T10:13:17Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"ERP sync failed for batch 93: schema mismatch\"}\n{\"ts\": \"2026-12-04T10:14:13Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"inventory sync failed: 42 records pending\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "erp_integ",
+  "expected_category": "Integration",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-045",
+  "title": "Integration incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "2026-12-04T10:10:29Z ERROR inventory inventory sync failed: 20 records pending\n2026-12-04T10:11:57Z ERROR inventory ERP sync failed for batch 44: schema mismatch\n2026-12-04T10:12:05Z ERROR inventory inventory sync failed: 7 records pending\n2026-12-04T10:13:18Z ERROR inventory inventory sync failed: 14 records pending\n2026-12-04T10:14:52Z ERROR inventory inventory sync failed: 39 records pending\n2026-12-04T10:15:24Z ERROR inventory ERP sync failed for batch 31: schema mismatch\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "erp_integ",
+  "expected_category": "Integration",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-046",
+  "title": "Integration incident on erp-integration",
+  "service": "erp-integration",
+  "description": "erp-integration is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:05Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"ERP sync failed for batch 72: schema mismatch\"}\n{\"ts\": \"2026-12-04T10:11:16Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"inventory sync failed: 21 records pending\"}\n{\"ts\": \"2026-12-04T10:12:38Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"inventory sync failed: 19 records pending\"}\n{\"ts\": \"2026-12-04T10:13:45Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"inventory sync failed: 34 records pending\"}\n{\"ts\": \"2026-12-04T10:14:31Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"inventory sync failed: 55 records pending\"}\n{\"ts\": \"2026-12-04T10:15:01Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"ERP sync failed for batch 5: schema mismatch\"}\n{\"ts\": \"2026-12-04T10:16:31Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"inventory sync failed: 56 records pending\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "erp_integ",
+  "expected_category": "Integration",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-047",
+  "title": "Integration incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "2026-12-04T10:10:26Z ERROR inventory inventory sync failed: 53 records pending\n2026-12-04T10:11:20Z ERROR inventory ERP sync failed for batch 47: schema mismatch\n2026-12-04T10:12:00Z ERROR inventory inventory sync failed: 48 records pending\n2026-12-04T10:13:53Z ERROR inventory inventory sync failed: 20 records pending\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR inventory java.lang.OutOfMemoryError: Java heap space",
+  "expected_pattern": "erp_integ",
+  "expected_category": "Integration",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-048",
+  "title": "Integration incident on erp-integration",
+  "service": "erp-integration",
+  "description": "erp-integration is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:16Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"inventory sync failed: 13 records pending\"}\n{\"ts\": \"2026-12-04T10:11:25Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"inventory sync failed: 80 records pending\"}\n{\"ts\": \"2026-12-04T10:12:04Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"inventory sync failed: 59 records pending\"}\n{\"ts\": \"2026-12-04T10:13:48Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"inventory sync failed: 11 records pending\"}\n{\"ts\": \"2026-12-04T10:14:17Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"ERP sync failed for batch 11: schema mismatch\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR erp-integration ConfigError: missing required setting PO_TAX_REGION",
+  "expected_pattern": "erp_integ",
+  "expected_category": "Integration",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-049",
+  "title": "Network incident on payment",
+  "service": "payment",
+  "description": "payment is failing",
+  "logs": "2026-12-04T10:10:15Z ERROR payment connection reset by peer\nTraceback (most recent call last):\n  File \"app.py\", line 42, in handler\n2026-12-04T10:11:32Z ERROR payment connection reset by peer\n2026-12-04T10:12:49Z ERROR payment connection reset by peer\n2026-12-04T10:13:56Z ERROR payment DNS resolution failed for erp.internal\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "network",
+  "expected_category": "Network",
+  "expected_actions": [
+   "escalate",
+   "request_diagnostics"
+  ],
+  "fixable": false,
+  "noisy": false
+ },
+ {
+  "id": "SC-050",
+  "title": "Network incident on erp-integration",
+  "service": "erp-integration",
+  "description": "erp-integration is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:35Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"DNS resolution failed for erp.internal\"}\n{\"ts\": \"2026-12-04T10:11:05Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"DNS resolution failed for erp.internal\"}\n{\"ts\": \"2026-12-04T10:12:26Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"connection reset by peer\"}\n{\"ts\": \"2026-12-04T10:13:48Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"DNS resolution failed for erp.internal\"}\n{\"ts\": \"2026-12-04T10:14:55Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"connection reset by peer\"}\n{\"ts\": \"2026-12-04T10:15:03Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"no route to host 10.0.21.4\"}\n{\"ts\": \"2026-12-04T10:16:10Z\", \"level\": \"ERROR\", \"service\": \"erp-integration\", \"message\": \"connection reset by peer\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "network",
+  "expected_category": "Network",
+  "expected_actions": [
+   "escalate",
+   "request_diagnostics"
+  ],
+  "fixable": false,
+  "noisy": false
+ },
+ {
+  "id": "SC-051",
+  "title": "Network incident on erp-integration",
+  "service": "erp-integration",
+  "description": "erp-integration is failing",
+  "logs": "2026-12-04T10:10:19Z ERROR erp-integration connection reset by peer\n2026-12-04T10:11:47Z ERROR erp-integration no route to host 10.0.38.4\n2026-12-04T10:12:25Z ERROR erp-integration no route to host 10.0.35.4\n2026-12-04T10:13:19Z ERROR erp-integration connection reset by peer\n2026-12-04T10:14:42Z ERROR erp-integration connection reset by peer\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "network",
+  "expected_category": "Network",
+  "expected_actions": [
+   "escalate",
+   "request_diagnostics"
+  ],
+  "fixable": false,
+  "noisy": false
+ },
+ {
+  "id": "SC-052",
+  "title": "Network incident on notification",
+  "service": "notification",
+  "description": "notification is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:04Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"DNS resolution failed for erp.internal\"}\n{\"ts\": \"2026-12-04T10:11:57Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"connection reset by peer\"}\n{\"ts\": \"2026-12-04T10:12:14Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"connection reset by peer\"}\n{\"ts\": \"2026-12-04T10:13:48Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"connection reset by peer\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "network",
+  "expected_category": "Network",
+  "expected_actions": [
+   "escalate",
+   "request_diagnostics"
+  ],
+  "fixable": false,
+  "noisy": false
+ },
+ {
+  "id": "SC-053",
+  "title": "Network incident on notification",
+  "service": "notification",
+  "description": "notification is failing",
+  "logs": "2026-12-04T10:10:12Z ERROR notification DNS resolution failed for erp.internal\n2026-12-04T10:11:11Z ERROR notification connection reset by peer\n2026-12-04T10:12:05Z ERROR notification connection reset by peer\n2026-12-04T10:13:23Z ERROR notification connection reset by peer\n2026-12-04T10:14:12Z ERROR notification DNS resolution failed for erp.internal\n2026-12-04T10:15:24Z ERROR notification connection reset by peer\n2026-12-04T10:16:13Z ERROR notification connection reset by peer\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR notification 401 Unauthorized: token expired for user svc-7",
+  "expected_pattern": "network",
+  "expected_category": "Network",
+  "expected_actions": [
+   "escalate",
+   "request_diagnostics"
+  ],
+  "fixable": false,
+  "noisy": true
+ },
+ {
+  "id": "SC-054",
+  "title": "Network incident on notification",
+  "service": "notification",
+  "description": "notification is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:17Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"no route to host 10.0.51.4\"}\n{\"ts\": \"2026-12-04T10:11:08Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"no route to host 10.0.69.4\"}\n{\"ts\": \"2026-12-04T10:12:33Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"no route to host 10.0.32.4\"}\n{\"ts\": \"2026-12-04T10:13:05Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"connection reset by peer\"}\n{\"ts\": \"2026-12-04T10:14:24Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"connection reset by peer\"}\n{\"ts\": \"2026-12-04T10:15:28Z\", \"level\": \"ERROR\", \"service\": \"notification\", \"message\": \"connection reset by peer\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR notification psycopg2.OperationalError: connection pool exhausted (max=7)",
+  "expected_pattern": "network",
+  "expected_category": "Network",
+  "expected_actions": [
+   "escalate",
+   "request_diagnostics"
+  ],
+  "fixable": false,
+  "noisy": true
+ },
+ {
+  "id": "SC-055",
+  "title": "API incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "2026-12-04T10:10:27Z ERROR purchase-order deadline exceeded calling inventory.reserve\nTraceback (most recent call last):\n  File \"app.py\", line 42, in handler\n2026-12-04T10:11:37Z ERROR purchase-order 504 Gateway Timeout from erp-integration\n2026-12-04T10:12:04Z ERROR purchase-order 504 Gateway Timeout from erp-integration\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "api_timeout",
+  "expected_category": "API",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-056",
+  "title": "API incident on payment",
+  "service": "payment",
+  "description": "payment is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:15Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"POST /v1/orders upstream request timed out after 33ms\"}\n{\"ts\": \"2026-12-04T10:11:09Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"POST /v1/orders upstream request timed out after 71ms\"}\n{\"ts\": \"2026-12-04T10:12:43Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"POST /v1/orders upstream request timed out after 97ms\"}\n{\"ts\": \"2026-12-04T10:13:44Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"deadline exceeded calling inventory.reserve\"}\n{\"ts\": \"2026-12-04T10:14:05Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"deadline exceeded calling inventory.reserve\"}\n{\"ts\": \"2026-12-04T10:15:00Z\", \"level\": \"ERROR\", \"service\": \"payment\", \"message\": \"POST /v1/orders upstream request timed out after 34ms\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "api_timeout",
+  "expected_category": "API",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-057",
+  "title": "API incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "2026-12-04T10:10:41Z ERROR inventory deadline exceeded calling inventory.reserve\n2026-12-04T10:11:08Z ERROR inventory deadline exceeded calling inventory.reserve\n2026-12-04T10:12:33Z ERROR inventory deadline exceeded calling inventory.reserve\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "api_timeout",
+  "expected_category": "API",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-058",
+  "title": "API incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:06Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"POST /v1/orders upstream request timed out after 43ms\"}\n{\"ts\": \"2026-12-04T10:11:33Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"deadline exceeded calling inventory.reserve\"}\n{\"ts\": \"2026-12-04T10:12:24Z\", \"level\": \"ERROR\", \"service\": \"inventory\", \"message\": \"504 Gateway Timeout from erp-integration\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok",
+  "expected_pattern": "api_timeout",
+  "expected_category": "API",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": false
+ },
+ {
+  "id": "SC-059",
+  "title": "API incident on inventory",
+  "service": "inventory",
+  "description": "inventory is failing",
+  "logs": "2026-12-04T10:10:00Z ERROR inventory deadline exceeded calling inventory.reserve\n2026-12-04T10:11:29Z ERROR inventory 504 Gateway Timeout from erp-integration\n2026-12-04T10:12:41Z ERROR inventory POST /v1/orders upstream request timed out after 65ms\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR inventory DNS resolution failed for erp.internal",
+  "expected_pattern": "api_timeout",
+  "expected_category": "API",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ },
+ {
+  "id": "SC-060",
+  "title": "API incident on purchase-order",
+  "service": "purchase-order",
+  "description": "purchase-order is failing",
+  "logs": "{\"ts\": \"2026-12-04T10:10:15Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"POST /v1/orders upstream request timed out after 57ms\"}\n{\"ts\": \"2026-12-04T10:11:45Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"deadline exceeded calling inventory.reserve\"}\n{\"ts\": \"2026-12-04T10:12:03Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"POST /v1/orders upstream request timed out after 29ms\"}\n{\"ts\": \"2026-12-04T10:13:31Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"deadline exceeded calling inventory.reserve\"}\n{\"ts\": \"2026-12-04T10:14:26Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"POST /v1/orders upstream request timed out after 37ms\"}\n{\"ts\": \"2026-12-04T10:15:14Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"deadline exceeded calling inventory.reserve\"}\n{\"ts\": \"2026-12-04T10:16:59Z\", \"level\": \"ERROR\", \"service\": \"purchase-order\", \"message\": \"504 Gateway Timeout from erp-integration\"}\n2026-12-04T10:30:00Z INFO notification heartbeat ok\n2026-12-04T10:31:00Z ERROR purchase-order ERP sync failed for batch 7: schema mismatch",
+  "expected_pattern": "api_timeout",
+  "expected_category": "API",
+  "expected_actions": [
+   "retry_failed_requests",
+   "request_diagnostics"
+  ],
+  "fixable": true,
+  "noisy": true
+ }
+]

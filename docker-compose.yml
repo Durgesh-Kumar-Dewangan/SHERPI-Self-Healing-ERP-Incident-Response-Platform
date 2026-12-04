@@ -1,0 +1,11 @@
+services:
+  db:
+    image: postgres:16
+    environment: { POSTGRES_USER: selfheal, POSTGRES_PASSWORD: selfheal, POSTGRES_DB: selfheal }
+    ports: ["5432:5432"]
+  api:
+    build: ./backend
+    env_file: .env
+    environment: { DATABASE_URL: "postgresql+psycopg2://selfheal:selfheal@db:5432/selfheal" }
+    depends_on: [db]
+    ports: ["8000:8000"]
